@@ -1,0 +1,12 @@
+{
+  "device_id": "REPLACE_WITH_PROVISIONED_DEVICE_UUID",
+  "wifi_ssid": "REPLACE_WITH_WIFI_NAME",
+  "wifi_password": "REPLACE_WITH_WIFI_PASSWORD",
+  "mqtt_host": "REPLACE_WITH_BROKER_DNS_NAME",
+  "mqtt_port": 8883,
+  "mqtt_password": "REPLACE_WITH_PROVISIONED_MQTT_PASSWORD",
+  "ca_cert": "REPLACE_WITH_COMPLETE_BROKER_CA_PEM",
+  "sda": 21,
+  "scl": 22,
+  "contact_ir_min": 50000
+}

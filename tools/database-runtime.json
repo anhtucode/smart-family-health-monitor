@@ -1,0 +1,12 @@
+{
+  "platform": "win-64",
+  "channel": "https://conda.anaconda.org/conda-forge",
+  "postgresql": "16.15",
+  "pgvector": "0.8.6",
+  "micromamba": {
+    "version": "2.10.0-0",
+    "url": "https://github.com/mamba-org/micromamba-releases/releases/download/2.10.0-0/micromamba-win-64.tar.bz2",
+    "sha256": "6283f25f8142606d86e81a43c7103b5d4f1d5c2027e3f9d7326eff23b33930d8",
+    "executable_sha256": "f8b4284bd4eb1134122eaf93b3ea6c7be567e596de5829e1a6f478e34e41974a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Family Health cloud demo",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/python:1": {"version": "3.12"}
+  },
+  "hostRequirements": {"cpus": 2, "memory": "8gb", "storage": "16gb"},
+  "forwardPorts": [8443],
+  "portsAttributes": {
+    "8443": {"label": "Family Health API", "protocol": "http", "onAutoForward": "notify"}
+  },
+  "otherPortsAttributes": {"onAutoForward": "ignore"},
+  "postCreateCommand": "sudo -E python3 demo.py init",
+  "remoteUser": "vscode"
+}

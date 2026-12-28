@@ -1,0 +1,11 @@
+Ghi chú tham khảo: thành phần và giao tiếp MAX30102
+Ghi chú do nhóm đồ án biên soạn, không phải tài liệu chính thức của nhà sản xuất.
+
+MAX30102 là mô-đun cảm biến quang tích hợp LED đỏ/hồng ngoại, bộ thu quang và khối điện tử xử lý tín hiệu. Linh kiện có chức năng khử ảnh hưởng của ánh sáng môi trường và giao tiếp I2C với bộ xử lý chủ. Tốc độ lấy mẫu và dòng LED có thể cấu hình.
+
+Nguồn mô tả linh kiện; không chứng minh board, firmware hoặc thuật toán của đồ án đã đạt độ chính xác y khoa.
+
+Nguồn tham khảo: Analog Devices, MAX30102 Product Info và datasheet Rev. 1.
+https://www.analog.com/en/products/max30102.html
+https://www.analog.com/media/en/technical-documentation/data-sheets/MAX30102.pdf
+Tra cứu và biên soạn: 2026-12-12.

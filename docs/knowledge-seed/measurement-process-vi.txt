@@ -1,0 +1,13 @@
+Quy trình tham khảo khi dùng máy đo SpO2 kẹp ngón tay tại nhà
+
+Đọc hướng dẫn của nhà sản xuất cho đúng loại máy. Giữ bàn tay ấm, thả lỏng và đặt thấp hơn tim. Tẩy sơn trên móng của ngón tay định đo.
+
+Kẹp máy theo hướng dẫn. Ngồi yên và tránh cử động bàn tay trong khi đo. Chờ số hiển thị ổn định rồi ghi lại kết quả cùng ngày giờ đo.
+
+Kết quả có thể sai lệch. Cần lưu ý cả triệu chứng và cảm nhận của người đo. Liên hệ nhân viên y tế khi lo ngại về chỉ số hoặc khi triệu chứng nghiêm trọng hay nặng lên.
+
+Ghi chú của nhóm đồ án áp dụng cho máy kẹp ngón tay. Mẫu thử ESP32 và MAX30102 chưa qua kiểm chứng y khoa.
+
+Nguồn tham khảo của FDA, Pulse Oximeter Basics
+https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics
+Ngày biên soạn 12/12/2026.

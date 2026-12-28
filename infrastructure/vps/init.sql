@@ -1,0 +1,5 @@
+\set ON_ERROR_STOP on
+\getenv app_password APP_DB_PASSWORD
+CREATE ROLE family_health LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+ALTER DATABASE family_health OWNER TO family_health;
+CREATE EXTENSION IF NOT EXISTS vector;

@@ -1,0 +1,24 @@
+{
+  "version": "2.1.4",
+  "archive": {
+    "url": "https://mosquitto.org/files/binary/win64/mosquitto-2.1.4-install-windows-x64.exe",
+    "size": 27045965,
+    "sha256": "034017c8f8e3b5b86bdbd971f6c5184370311058e4de7b96a0f10204bbb9e7c8",
+    "provenance": "Official HTTPS download; digest measured after complete download, not a publisher signature. Installer is unsigned and never executed."
+  },
+  "archiver": {
+    "url": "https://conda.anaconda.org/conda-forge/win-64/7zip-26.06-h477610d_0.conda",
+    "size": 1791207,
+    "sha256": "e5817ccaf18013bc5c53bad1c890e43af18a486a7da83ae3f3664247ca19d597",
+    "provenance": "SHA-256 from conda-forge package metadata; extract only, no package scripts."
+  },
+  "files": [
+    "mosquitto.exe", "mosquitto_db_dump.exe", "mosquitto_ctrl.exe", "mosquitto_passwd.exe",
+    "mosquitto_signal.exe", "mosquitto_pub.exe", "mosquitto_sub.exe", "mosquitto_rr.exe",
+    "mosquitto_common.dll", "mosquitto.dll", "mosquittopp.dll", "mosquitto_acl_file.dll",
+    "mosquitto_dynamic_security.dll", "mosquitto_password_file.dll", "mosquitto_persist_sqlite.dll",
+    "mosquitto_sparkplug_aware.dll", "cjson.dll", "libcrypto-3-x64.dll", "libmicrohttpd-dll.dll",
+    "libssl-3-x64.dll", "pthreadVC3.dll", "sqlite3.dll", "ChangeLog.txt", "NOTICE.md",
+    "README.md", "README-windows.txt", "README-letsencrypt.md", "SECURITY.md", "edl-v10", "epl-v20"
+  ]
+}

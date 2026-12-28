@@ -1,0 +1,16 @@
+ALTER TABLE knowledge_documents ADD COLUMN media_type VARCHAR(32);
+ALTER TABLE knowledge_documents ADD COLUMN content_sha256 VARCHAR(64);
+ALTER TABLE knowledge_documents ADD COLUMN byte_size BIGINT;
+ALTER TABLE knowledge_documents ADD COLUMN approved_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE knowledge_documents ADD COLUMN index_attempt_id UUID;
+ALTER TABLE knowledge_documents ADD COLUMN index_requested_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE knowledge_documents ADD COLUMN index_started_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE knowledge_documents ADD COLUMN index_requested_by UUID REFERENCES user_accounts(user_id);
+ALTER TABLE knowledge_documents ADD COLUMN index_request_session_id UUID REFERENCES auth_sessions(session_id);
+ALTER TABLE knowledge_documents ADD COLUMN last_error_code VARCHAR(40);
+ALTER TABLE knowledge_documents ADD CONSTRAINT knowledge_media CHECK(media_type IS NULL OR media_type IN ('application/pdf','text/plain'));
+ALTER TABLE knowledge_documents ADD CONSTRAINT knowledge_bytes CHECK(byte_size IS NULL OR byte_size BETWEEN 1 AND 10485760);
+ALTER TABLE knowledge_documents ADD CONSTRAINT knowledge_sha CHECK(content_sha256 IS NULL OR content_sha256 ~ '^[a-f0-9]{64}$');
+CREATE INDEX knowledge_index_queue ON knowledge_documents(index_requested_at) WHERE index_state='INDEXING';
+ALTER TABLE message_sources ADD COLUMN citation_order INTEGER CHECK(citation_order BETWEEN 0 AND 9);
+CREATE UNIQUE INDEX message_citation_order ON message_sources(message_id,citation_order) WHERE citation_order IS NOT NULL;

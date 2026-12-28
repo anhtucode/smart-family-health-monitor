@@ -1,0 +1,15 @@
+# Local development template. Replace absolute paths before using Mosquitto.
+# Do not add an anonymous/plaintext listener.
+listener 8883 127.0.0.1
+protocol mqtt
+allow_anonymous false
+use_username_as_clientid true
+password_file C:/path/to/private/passwd
+acl_file C:/path/to/project/infrastructure/mqtt/acl.conf
+certfile C:/path/to/private/server-chain.pem
+keyfile C:/path/to/private/server-key.pem
+tls_version tlsv1.2
+max_packet_size 262144
+max_inflight_messages 20
+persistence true
+persistence_location C:/path/to/private/mosquitto-data/

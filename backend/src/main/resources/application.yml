@@ -1,0 +1,79 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  application:
+    name: smart-family-health
+  task:
+    scheduling:
+      pool:
+        size: 6
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/family_health}
+    username: ${DATABASE_USER:family_health}
+    password: ${DATABASE_PASSWORD:}
+  flyway:
+    locations: classpath:db/migration/identity,classpath:db/migration/monitoring,classpath:db/migration/alerts,classpath:db/migration/knowledge,classpath:db/migration/postgresql,classpath:db/migration/vector
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    serialization:
+      write-dates-as-timestamps: false
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+app:
+  auth:
+    session-hours: ${SESSION_HOURS:24}
+    bcrypt-strength: 12
+  invitations:
+    expiry-hours: 72
+  mqtt:
+    enabled: ${MQTT_ENABLED:false}
+    uri: ${MQTT_URI:ssl://localhost:8883}
+    username: ${MQTT_USERNAME:}
+    password: ${MQTT_PASSWORD:}
+    ca-file: ${MQTT_CA_FILE:}
+    client-id: ${MQTT_CLIENT_ID:family-health-backend}
+  monitoring:
+    jobs-enabled: true
+    command-timeout-seconds: 15
+    offline-seconds: 30
+    fresh-seconds: 15
+  storage:
+    raw-root: ${RAW_STORAGE_ROOT:.runtime/raw}
+    knowledge-root: ${KNOWLEDGE_STORAGE_ROOT:.runtime/knowledge}
+  alerts:
+    max-gap-seconds: 5
+  notifications:
+    jobs-enabled: true
+  ai:
+    enabled: ${AI_ENABLED:false}
+    origin: ${AI_ORIGIN:http://127.0.0.1:8090}
+    service-key: ${AI_SERVICE_KEY:}
+  knowledge:
+    jobs-enabled: ${KNOWLEDGE_JOBS_ENABLED:true}
+    embedding-model-id: ${AI_EMBEDDING_MODEL_ID:}
+    embedding-dimensions: ${AI_EMBEDDING_DIMENSIONS:0}
+    min-similarity: ${RAG_MIN_SIMILARITY:0.55}
+  push:
+    fcm:
+      enabled: ${FCM_ENABLED:false}
+      service-account-file: ${FCM_SERVICE_ACCOUNT_FILE:}
+    wns:
+      enabled: ${WNS_ENABLED:false}
+      tenant-id: ${WNS_TENANT_ID:}
+      app-id: ${WNS_APP_ID:}
+      client-secret: ${WNS_CLIENT_SECRET:}

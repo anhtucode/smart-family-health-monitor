@@ -1,0 +1,57 @@
+{
+  "prepared_at": "2026-12-11T16:40:27.890142+00:00",
+  "metadata_url": "https://dl.google.com/android/repository/repository2-1.xml",
+  "metadata_sha256": "a7f6a7d16d944d4db506cb826a2ffca7a3e8d65023026e627ddd9f7f9336c398",
+  "sdk_directory": ".tools/android-sdk",
+  "sdk_user_directory": ".tools/android-user",
+  "license_url": "https://developer.android.com/studio#terms-and-conditions",
+  "license_copy": "output/android-sdk-license.txt",
+  "license_text_sha256": "1f8729233617b193fd619213792ae16a41b95d2bbbf525dfe66998252ba68b16",
+  "license_accepted": false,
+  "installation_started": false,
+  "total_archive_bytes": 1029290939,
+  "packages": [
+    {
+      "path": "cmdline-tools;24.0",
+      "revision": "24.0",
+      "url": "https://dl.google.com/android/repository/commandlinetools-win-17093898_latest.zip",
+      "size": 148405829,
+      "publisher_sha1": "967ec3b35648fec8bb5720e2745b04073767a1ce",
+      "license": "android-sdk-license"
+    },
+    {
+      "path": "platforms;android-36",
+      "revision": "2",
+      "url": "https://dl.google.com/android/repository/platform-36_r02.zip",
+      "size": 65878410,
+      "publisher_sha1": "2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576",
+      "license": "android-sdk-license"
+    },
+    {
+      "path": "build-tools;36.0.0",
+      "revision": "36.0.0",
+      "url": "https://dl.google.com/android/repository/build-tools_r36_windows.zip",
+      "size": 58699878,
+      "publisher_sha1": "f16ccffd34de8790dede813a6c7d8e2c11a27b50",
+      "license": "android-sdk-license"
+    },
+    {
+      "path": "platform-tools",
+      "revision": "37.0.3",
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip",
+      "size": 8188601,
+      "publisher_sha1": "7fea85bc18d0480bc81d3603952d666f49496e5a",
+      "license": "android-sdk-license"
+    },
+    {
+      "path": "ndk;28.2.13676358",
+      "revision": "28.2.13676358",
+      "url": "https://dl.google.com/android/repository/android-ndk-r28c-windows.zip",
+      "size": 748118221,
+      "publisher_sha1": "086bba43ff2f5eb0e387b15c8278bb4e0d89ba1d",
+      "license": "android-sdk-license"
+    }
+  ],
+  "android_studio_installed": false,
+  "windows_compiler_installed": false
+}

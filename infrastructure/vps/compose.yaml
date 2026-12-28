@@ -1,0 +1,130 @@
+name: family-health
+x-common: &common
+  platform: linux/amd64
+  restart: unless-stopped
+  logging:
+    options:
+      max-size: 10m
+      max-file: "3"
+
+x-ai: &ai
+  AI_SERVICE_KEY: ${AI_SERVICE_KEY:?run deploy.py init}
+  AI_EMBEDDING_MODEL_ID: ollama:embeddinggemma:300m@sha256:85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1
+  AI_EMBEDDING_DIMENSIONS: "768"
+
+services:
+  database:
+    <<: *common
+    image: pgvector/pgvector:0.8.6-pg16@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b
+    environment:
+      POSTGRES_DB: family_health
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run deploy.py init}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run deploy.py init}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-app.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "family_health"]
+      interval: 5s
+      retries: 24
+      timeout: 4s
+
+  broker:
+    <<: *common
+    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    networks:
+      default:
+        aliases: ["${MQTT_HOST:?run deploy.py init}"]
+    ports:
+      - "${BIND_IP:-127.0.0.1}:8883:8883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./acl.conf:/mosquitto/config/acl.conf:ro
+      - ./.private/broker:/etc/broker:ro
+      - mqttdata:/mosquitto/data
+
+  gateway:
+    <<: *common
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    environment:
+      API_HOST: ${API_HOST:?run deploy.py init}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:443:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./.private/gateway:/etc/tls:ro
+
+  ollama:
+    <<: *common
+    network_mode: service:gateway
+    image: ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+    environment:
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NO_CLOUD: "true"
+      OLLAMA_CONTEXT_LENGTH: "8192"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - models:/root/.ollama
+
+  ai:
+    <<: *common
+    network_mode: service:gateway
+    build: ./ai
+    depends_on:
+      ollama:
+        condition: service_started
+    environment:
+      <<: *ai
+      BACKEND_ORIGIN: http://127.0.0.1:8080
+      OLLAMA_ORIGIN: http://127.0.0.1:11434
+      AI_CHAT_THINKING: "false"
+      AI_INTENT_THINKING: "true"
+      AI_CHAT_CONTEXT_TOKENS: "8192"
+      AI_CHAT_MODEL: family-health-chat:8f68893c685c3ddf
+      AI_EMBEDDING_MODEL: family-health-embedding:85462619ee721b46
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8090/health', timeout=4).read()"]
+      start_period: 30m
+      interval: 10s
+      retries: 6
+      timeout: 6s
+
+  backend:
+    <<: *common
+    build: ./backend
+    labels:
+      vn.familyhealth.push-revision: "${PUSH_REVISION:-initial}"
+    network_mode: service:gateway
+    depends_on:
+      database:
+        condition: service_healthy
+      broker:
+        condition: service_started
+      ai:
+        condition: service_healthy
+    environment:
+      <<: *ai
+      DATABASE_URL: jdbc:postgresql://database:5432/family_health
+      DATABASE_USER: family_health
+      DATABASE_PASSWORD: ${APP_DB_PASSWORD:?run deploy.py init}
+      MQTT_ENABLED: "true"
+      MQTT_URI: ssl://${MQTT_HOST:?run deploy.py init}:8883
+      MQTT_USERNAME: backend-service
+      MQTT_PASSWORD: ${MQTT_PASSWORD:?run deploy.py init}
+      AI_ENABLED: "true"
+      AI_ORIGIN: http://127.0.0.1:8090
+      SERVER_ADDRESS: 127.0.0.1
+      PORT: "8080"
+      RAW_STORAGE_ROOT: /app/.runtime/raw
+      KNOWLEDGE_STORAGE_ROOT: /app/.runtime/knowledge
+      SPRING_CONFIG_ADDITIONAL_LOCATION: file:/run/family-push/push.properties
+    volumes:
+      - files:/app/.runtime
+      - ./.private/push:/run/family-push:ro
+
+volumes:
+  pgdata:
+  mqttdata:
+  files:
+  models:

@@ -1,0 +1,29 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+https://{$API_HOST}:{$API_PORT:8443} {
+	bind {$GATEWAY_BIND:0.0.0.0}
+	tls {$HTTPS_CERT:/etc/tls/fullchain.pem} {$HTTPS_KEY:/etc/tls/privkey.pem}
+	header {
+		-Server
+		Cache-Control no-store
+	}
+	request_body {
+		max_size 11534336
+	}
+	@client path /api/auth/* /api/ai/conversations /api/ai/conversations/* /api/knowledge/documents /api/knowledge/documents/* /api/profiles /api/profiles/* /api/devices /api/devices/* /api/families /api/families/* /api/monitoring/commands/* /api/notifications /api/notifications/* /api/push-endpoints /api/push-endpoints/* /ws/profiles/*
+	handle @client {
+		reverse_proxy {$UPSTREAM:127.0.0.1:8080} {
+			transport http {
+				response_header_timeout 180s
+				{$TEST_TLS}
+			}
+		}
+	}
+	handle {
+		respond 404
+	}
+}

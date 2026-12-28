@@ -1,0 +1,26 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+http://:8443 {
+	header {
+		-Server
+		Cache-Control no-store
+	}
+	request_body {
+		max_size 11534336
+	}
+	@client path /api/auth/* /api/ai/conversations /api/ai/conversations/* /api/knowledge/documents /api/knowledge/documents/* /api/profiles /api/profiles/* /api/devices /api/devices/* /api/families /api/families/* /api/monitoring/commands/* /api/notifications /api/notifications/* /api/push-endpoints /api/push-endpoints/* /ws/profiles/*
+	handle @client {
+		reverse_proxy 127.0.0.1:8080 {
+			transport http {
+				response_header_timeout 180s
+			}
+		}
+	}
+	handle {
+		respond 404
+	}
+}

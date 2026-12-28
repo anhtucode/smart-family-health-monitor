@@ -1,0 +1,6 @@
+{
+  "broker_uri": "ssl://localhost:8883",
+  "device_id": "00000000-0000-0000-0000-000000000001",
+  "mqtt_password": "REPLACE_WITH_PRIVATE_PROVISIONED_DEVICE_SECRET",
+  "ca_file": "C:/path/to/trusted-local-ca.pem"
+}

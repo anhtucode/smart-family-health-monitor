@@ -1,0 +1,149 @@
+{
+  "platform": "win-64",
+  "packages": [
+    {
+      "name": "ucrt",
+      "version": "10.0.28000.0",
+      "build": "h57928b3_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.28000.0-h57928b3_0.conda",
+      "sha256": "46c94185993682f9173d51757b10e4d1856b5c32bc9e4fc77f6be5bba9a14e77",
+      "md5": "f7eae9950f06afeeb0c2429efd1722f1",
+      "size": 682593
+    },
+    {
+      "name": "vcomp14",
+      "version": "14.52.37029",
+      "build": "h54d7a3b_46",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3b_46.conda",
+      "sha256": "a4f93f374563607c7411bd1538e49bcfee42f82fb07bfd7891cb692937aafff8",
+      "md5": "edcb60da10393abf21ec1e0f215615d7",
+      "size": 167036
+    },
+    {
+      "name": "vc14_runtime",
+      "version": "14.52.37029",
+      "build": "h0e191be_46",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.52.37029-h0e191be_46.conda",
+      "sha256": "8291fefd950b3cab8770327ce3db243bb9c6cbe9a4fb9e635dd260bb2bb514d7",
+      "md5": "ce61e3f8276934f754a24acde106c2e2",
+      "size": 836967
+    },
+    {
+      "name": "vc",
+      "version": "14.5",
+      "build": "h17caf24_46",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/vc-14.5-h17caf24_46.conda",
+      "sha256": "791a1c2304b9bf130e83e9a2bf623271453d4d1ad3add64aeef573cca9664245",
+      "md5": "27d9610abc5e8d10949e49a1bf44aaaf",
+      "size": 18571
+    },
+    {
+      "name": "libiconv",
+      "version": "1.18",
+      "build": "hc1393d2_3",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libiconv-1.18-hc1393d2_3.conda",
+      "sha256": "35e04e3ddac7720fc7c550a1c9f998604299d6a7bd1f3ec9b2825d825061daa2",
+      "md5": "a8a2abdf0f901bc4779d9b7be0845921",
+      "size": 694899
+    },
+    {
+      "name": "liblzma",
+      "version": "5.8.5",
+      "build": "h6590445_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/liblzma-5.8.5-h6590445_0.conda",
+      "sha256": "c8704a72b5f515d1d952fcc0b9ded8c1b525b67443dd3968c7b382aecede0345",
+      "md5": "6aa73ade8279a17e3dd962f45da03bc5",
+      "size": 105727
+    },
+    {
+      "name": "icu",
+      "version": "79.1",
+      "build": "h5112557_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/icu-79.1-h5112557_0.conda",
+      "sha256": "f5ffc5548ff51e7fb8949eca909b919ff465401f8d8a79f5fec1d11f9d27b832",
+      "md5": "43d97d03202776ff8cc7019ee3a90179",
+      "size": 16937940
+    },
+    {
+      "name": "libzlib",
+      "version": "1.3.2",
+      "build": "h6590445_4",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.2-h6590445_4.conda",
+      "sha256": "49fabae8c6e54e79121eebd0e627f564c6680ae7b7c8bf8c49a604f3002a8a42",
+      "md5": "8ac6533c1bc11ffeb68c4d821b2ff8c9",
+      "size": 58893
+    },
+    {
+      "name": "libxml2-16",
+      "version": "2.15.4",
+      "build": "hff74698_2",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libxml2-16-2.15.4-hff74698_2.conda",
+      "sha256": "644c4dacc70fdeba91fb073789d9efbcdb2442d389c0489764f0dede226a8849",
+      "md5": "a461fbcddf1402c4329c068c92fd5c1b",
+      "size": 515719
+    },
+    {
+      "name": "libxml2",
+      "version": "2.15.4",
+      "build": "hf08daa0_2",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libxml2-2.15.4-hf08daa0_2.conda",
+      "sha256": "0679c5b2c00c2f11ce416de0e88a4bfb5a9f8a511cff30d9d33d442b3d55cea9",
+      "md5": "63e10a4ca6a450da947027c5381f9c61",
+      "size": 43654
+    },
+    {
+      "name": "ca-certificates",
+      "version": "2026.11.20",
+      "build": "h4c7d964_0",
+      "url": "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda",
+      "sha256": "9e92b9ee484d3042c22db7d6b731f57e821c96f793c05531b37fd714c6041d48",
+      "md5": "b2198f236b3c75a75814abbac27f687c",
+      "size": 123558
+    },
+    {
+      "name": "openssl",
+      "version": "3.6.5",
+      "build": "hf411b9b_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.5-hf411b9b_0.conda",
+      "sha256": "bc44625e0c6d83f3e02b5f6adc01e0e3ca7001d3d94e24959591a57f5a011b9a",
+      "md5": "f002ec2237836867bfd3d1299a6005da",
+      "size": 9402647
+    },
+    {
+      "name": "krb5",
+      "version": "1.22.3",
+      "build": "h88049bf_1",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/krb5-1.22.3-h88049bf_1.conda",
+      "sha256": "d80b09940570476bcd48ffe756aa7bb0dc17f99f3f3c7209579ab35948e97c36",
+      "md5": "c0f3bd739928ada08e44c39a2cf21756",
+      "size": 755337
+    },
+    {
+      "name": "libpq",
+      "version": "16.15",
+      "build": "h43e12c5_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libpq-16.15-h43e12c5_0.conda",
+      "sha256": "888a85aae50559ed390d8f1dd78ec708ca8f8a854327c795e2656a1de6ad850d",
+      "md5": "23d74bfc8451703759d0ecb9c62732e6",
+      "size": 3705899
+    },
+    {
+      "name": "postgresql",
+      "version": "16.15",
+      "build": "he837cf3_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/postgresql-16.15-he837cf3_0.conda",
+      "sha256": "4196f32d39459af329869c376fc616f6505af090cc63f713adb2a182033be14a",
+      "md5": "9293641eed0a3079e5315e0f008c0174",
+      "size": 20911464
+    },
+    {
+      "name": "pgvector",
+      "version": "0.8.6",
+      "build": "h2466b09_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/pgvector-0.8.6-h2466b09_0.conda",
+      "sha256": "5730998991a2b7349c4253ed7881f339bd43d005949b655edc616cca8caf21dd",
+      "md5": "3e3a2ed562e9435dee119f5ed3c52915",
+      "size": 151484
+    }
+  ]
+}

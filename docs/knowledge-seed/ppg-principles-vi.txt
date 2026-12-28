@@ -1,0 +1,14 @@
+Nguyên lý đo quang thể tích (PPG)
+
+PPG là viết tắt của photoplethysmography. Khi thể tích máu trong các mạch nhỏ của mô thay đổi, tín hiệu ánh sáng mà cảm biến thu được cũng thay đổi. Theo dõi tín hiệu này theo thời gian cho ta dạng sóng PPG.
+
+Thành phần AC và DC của tín hiệu PPG
+
+AC là phần dao động theo từng nhịp tim. DC là phần nền biến đổi chậm hơn. Khi quan sát dạng sóng PPG, ta thấy phần AC dao động trên nền DC. Biên độ của một điểm trên đường sóng không phải là số nhịp mỗi phút hay phần trăm SpO2.
+
+Ghi chú của nhóm đồ án chỉ giải thích nguyên lý. Độ chính xác của mẫu thử cần được kiểm chứng riêng.
+
+Tài liệu tham khảo của John Allen, Physiological Measurement, 2007
+Photoplethysmography and its application in clinical physiological measurement
+https://pubmed.ncbi.nlm.nih.gov/17322588/
+Ngày biên soạn 12/12/2026.

@@ -1,0 +1,12 @@
+Ghi chú tham khảo: SpO2 và nhịp mạch
+Ghi chú do nhóm đồ án biên soạn, không phải bản dịch chính thức của FDA.
+
+Máy pulse oximeter dùng ánh sáng để ước tính độ bão hòa oxy trong máu và nhịp mạch. SpO2 thường hiển thị theo phần trăm; PR là nhịp mạch. Các chỉ số này là ước tính.
+
+Các yếu tố có thể gây sai lệch khi đo SpO2
+
+Đặc điểm da như sắc tố, độ dày và nhiệt độ da có thể ảnh hưởng đến kết quả đo. Tuần hoàn kém, hút thuốc và sơn móng tay cũng có thể làm số đo kém chính xác. Tài liệu tổng quan không xác nhận độ chính xác của thiết bị đồ án.
+
+Nguồn tham khảo: FDA, Pulse Oximeter Basics.
+https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics
+Tra cứu và biên soạn: 2026-12-12.

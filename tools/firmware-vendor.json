@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_MAX3010x_Sensor_Library/72d5308df500ae1a64cc9d63e950c68c96dc78d5/src/spo2_algorithm.cpp",
+    "target": "firmware/components/maxim_reference/spo2_algorithm.cpp",
+    "upstream_sha256": "4c169fd0f94d4beea2647a57a6647960cc848062ed517af2e9466719de628c65",
+    "adapted_sha256": "23efd4b5c876b9adfcb0da04b73c9ff057071bf8cfa375b4cb2eb10c34b5cdab",
+    "adaptation": "Widen AC/DC products and ratio calculation to int64_t for 18-bit ADC; check ratio bounds before int32_t conversion; preserve formula and lookup table."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_MAX3010x_Sensor_Library/72d5308df500ae1a64cc9d63e950c68c96dc78d5/src/spo2_algorithm.h",
+    "target": "firmware/components/maxim_reference/spo2_algorithm.h",
+    "sha256": "f8bca65d9d65dc83cfe05e752bf43a2608df317d2968cd733dc3fe340e3e08b7"
+  }
+]
